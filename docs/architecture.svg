@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850">
+  <rect width="1400" height="850" fill="#f4f7f6"/>
+  <text x="80" y="80" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#172026">Containerized Real-Time Face ROI Streaming</text>
+  <text x="80" y="116" font-family="Arial, sans-serif" font-size="18" fill="#5c6f78">React camera feed -> FastAPI processing without OpenCV -> PostgreSQL ROI persistence -> processed stream + ROI API</text>
+
+  <rect x="80" y="170" width="330" height="500" rx="8" fill="#ffffff" stroke="#cddad8" stroke-width="2"/>
+  <text x="112" y="220" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#172026">Frontend Container</text>
+  <rect x="112" y="260" width="266" height="94" rx="8" fill="#e9f8ef" stroke="#7bc59a"/>
+  <text x="132" y="296" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#146c3d">React UI</text>
+  <text x="132" y="324" font-family="Arial, sans-serif" font-size="16" fill="#146c3d">Camera capture + processed feed</text>
+  <rect x="112" y="390" width="266" height="94" rx="8" fill="#ecf4ff" stroke="#7aa7da"/>
+  <text x="132" y="426" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#154e8b">WebSocket Client</text>
+  <text x="132" y="454" font-family="Arial, sans-serif" font-size="16" fill="#154e8b">Ingest frames + subscribe stream</text>
+  <rect x="112" y="520" width="266" height="94" rx="8" fill="#fff7e6" stroke="#d9a94f"/>
+  <text x="132" y="556" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#7a5200">ROI Table</text>
+  <text x="132" y="584" font-family="Arial, sans-serif" font-size="16" fill="#7a5200">Polls REST ROI endpoint</text>
+
+  <rect x="535" y="170" width="390" height="500" rx="8" fill="#ffffff" stroke="#cddad8" stroke-width="2"/>
+  <text x="567" y="220" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#172026">Backend Container</text>
+  <rect x="567" y="260" width="326" height="86" rx="8" fill="#ecf4ff" stroke="#7aa7da"/>
+  <text x="589" y="294" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#154e8b">/ws/ingest/{stream_id}</text>
+  <text x="589" y="322" font-family="Arial, sans-serif" font-size="16" fill="#154e8b">Accepts browser video frames</text>
+  <rect x="567" y="378" width="326" height="92" rx="8" fill="#e9f8ef" stroke="#7bc59a"/>
+  <text x="589" y="413" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#146c3d">Frame Processor</text>
+  <text x="589" y="441" font-family="Arial, sans-serif" font-size="16" fill="#146c3d">Pillow drawing + scikit-image detection</text>
+  <rect x="567" y="502" width="326" height="86" rx="8" fill="#ecf4ff" stroke="#7aa7da"/>
+  <text x="589" y="536" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#154e8b">/ws/streams/{stream_id}</text>
+  <text x="589" y="564" font-family="Arial, sans-serif" font-size="16" fill="#154e8b">Publishes processed frames + ROI</text>
+
+  <rect x="1050" y="170" width="270" height="500" rx="8" fill="#ffffff" stroke="#cddad8" stroke-width="2"/>
+  <text x="1082" y="220" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#172026">Database Container</text>
+  <rect x="1082" y="310" width="206" height="170" rx="8" fill="#fff1ef" stroke="#e1847a"/>
+  <text x="1114" y="356" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#9f1d16">PostgreSQL</text>
+  <text x="1114" y="388" font-family="Arial, sans-serif" font-size="16" fill="#9f1d16">roi_records</text>
+  <text x="1114" y="418" font-family="Arial, sans-serif" font-size="16" fill="#9f1d16">stream_id, frame</text>
+  <text x="1114" y="448" font-family="Arial, sans-serif" font-size="16" fill="#9f1d16">x, y, width, height</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#253840"/>
+    </marker>
+  </defs>
+  <line x1="410" y1="306" x2="535" y2="306" stroke="#253840" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="430" y="286" font-family="Arial, sans-serif" font-size="15" fill="#253840">binary frames</text>
+  <line x1="535" y1="542" x2="410" y2="438" stroke="#253840" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="418" y="522" font-family="Arial, sans-serif" font-size="15" fill="#253840">processed JPEG + ROI</text>
+  <line x1="893" y1="424" x2="1050" y2="394" stroke="#253840" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="930" y="384" font-family="Arial, sans-serif" font-size="15" fill="#253840">persist ROI rows</text>
+  <line x1="1050" y1="452" x2="893" y2="620" stroke="#253840" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="910" y="562" font-family="Arial, sans-serif" font-size="15" fill="#253840">GET /api/streams/{id}/rois</text>
+</svg>
